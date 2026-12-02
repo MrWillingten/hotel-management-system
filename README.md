@@ -13,36 +13,39 @@ Semester project for the *Python Programming* course (Engineering, Cybersecurity
 
 | Sign-in (light) | Front-desk dashboard (dark) | Arabic, right-to-left |
 |---|---|---|
-| ![Sign-in page](docs/screenshots/sign-in-light.jpg) | ![Dashboard in dark mode](docs/screenshots/dashboard-dark.jpg) | ![Dashboard in Arabic](docs/screenshots/dashboard-arabic-rtl.jpg) |
+| ![Sign-in page with the animated signature](docs/screenshots/sign-in-light.jpg) | ![Dashboard with the Needs attention panel](docs/screenshots/dashboard-dark.jpg) | ![Dashboard in Arabic](docs/screenshots/dashboard-arabic-rtl.jpg) |
 
 | Availability grid (demo data) | The same grid in Arabic | Guest search |
 |---|---|---|
-| ![Availability grid](docs/screenshots/availability-grid.jpg) | ![Availability grid in Arabic](docs/screenshots/availability-arabic-rtl.jpg) | ![Guest list with masked document numbers](docs/screenshots/guests-dark.jpg) |
+| ![Availability grid: reserved nights dotted, occupied solid](docs/screenshots/availability-grid.jpg) | ![Availability grid in Arabic](docs/screenshots/availability-arabic-rtl.jpg) | ![Guest list with masked document numbers](docs/screenshots/guests-dark.jpg) |
 
-| Bill with taxes and a deposit | Issued invoice (print-ready) | Management reports (demo data) |
+| Bill with taxes and a deposit | Issued invoice (A4, print-ready) | Management reports (demo data) |
 |---|---|---|
-| ![Bill preview with VAT and tourist tax](docs/screenshots/bill-dark.jpg) | ![Invoice F-2026-00001](docs/screenshots/invoice-dark.jpg) | ![Reports with occupancy and revenue](docs/screenshots/reports-dark.jpg) |
+| ![Bill preview with VAT and the payment form](docs/screenshots/bill-dark.jpg) | ![Invoice printed on an A4 sheet](docs/screenshots/invoice.jpg) | ![Reports with period presets, occupancy and revenue](docs/screenshots/reports-dark.jpg) |
 
 ## Status
 
-**v0.9.0 – Sprint 5: code complete.** The application can:
+**Code complete and in daily use with demo data** (Sprints 1–7; the version
+number stays 0.9.0 until the v1.0.0 release). The application can:
 
-* **Run the front desk**: today's arrivals and departures, check-in, no-shows, check-out, rooms to clean, occupancy tonight and money still due
-* **Bill exactly**: nights at their locked prices, extra services, manager discounts (capped), configurable taxes, deposits, payments and refunds, all in integer millimes
-* **Report to management**: occupancy, revenue, average rates, cancellations and balances for any period, with SVG charts and safe CSV exports
-* **Close each day** with a night audit (no-shows, overdue departures, frozen figures) and price rooms by **season and weekend**
-* **Issue invoices** at check-out with gap-free numbers (`F-2026-00001`); issued invoices can never be changed, and print cleanly
-* **Take reservations** for one or more rooms, with exact prices locked per night, and explain refusals with free alternatives
-* **Change and cancel reservations**, applying the hotel's late-cancellation fee (20 % by default, set by the manager) automatically
-* **Show availability** as a rooms × 14 nights grid
+* **Run the front desk**: a "Needs attention" panel first (late arrivals, rooms not ready, overdue departures, unpaid invoices), then today's arrivals (room ready or not, VIP, returning guest, deposit paid), departures and guests in the house with what each still owes, check-in, no-shows, check-out and rooms to clean
+* **Find anything from one search box**: a reservation code, an invoice number, a room number or a guest's name, on every page
+* **Take reservations** for one or more rooms, quoting the whole stay before the guest is chosen, with exact prices locked per night, and explain refusals with free alternatives
+* **Change, move and cancel reservations**, applying the hotel's late-cancellation fee (20 % by default) automatically
+* **Bill exactly**: nights at their locked prices, extra services, manager discounts (capped), taxes by guest (everyone, foreigners or nationals) with per-stay exemptions, deposits, payments and refunds, all in integer millimes
+* **Issue invoices** at check-out with gap-free numbers (`F-2026-00001`) on a branded A4 sheet; issued invoices can never be changed
+* **Show availability** as a rooms × 14 nights grid, readable without colour and filterable by category
 * **Never double-book**, even when two receptionists click at the same moment (proved by a race test)
-* **Manage rooms, guests and staff** with duplicate detection, masked ID numbers and role-based access
-* **Keep a tamper-evident audit log** and **back up** the database every day
-* **Speak English, French and Arabic** (right-to-left), in light or dark mode, on any screen size
-* **Anonymise** old guests on request, keeping invoices intact
-* 530+ automated tests, run on Ubuntu and Windows by GitHub Actions
+* **Report to management**: occupancy, revenue, average rates, cancellations and balances for any period (one-click presets), with SVG charts and safe CSV exports
+* **Close each day** with a night audit that shows a preview first, and price rooms by **season and weekend**
+* **Manage rooms, guests and staff** with checked guest details (passport, phone, e-mail), duplicate detection, masked ID numbers, role-based access, and delete-or-archive for records with a history
+* **Protect accounts** with two-factor sign-in (required for managers), a tamper-evident audit log and daily backups
+* **Speak English, French and Arabic** (right-to-left), in light or dark mode, on any screen size, with a Help page and a walk-through for new accounts
+* **Run anywhere**: a Windows executable, a Docker image, and a read-only JSON API for other programs
+* 750+ automated tests (97 % coverage), run on Ubuntu and Windows by GitHub Actions
 
-Sprint 6 adds the stretch goals (TOTP, Docker, JSON API…), then the freeze, the report and the demo ([roadmap](docs/roadmap.md)).
+Still to come: the final report and the live demonstration (14 December), then
+the v1.0.0 release ([roadmap](docs/roadmap.md), [checkpoints](docs/checkpoints.md)).
 
 ## Quick start
 
@@ -168,6 +171,9 @@ Read more in [docs/architecture.md](docs/architecture.md).
 | [roadmap.md](docs/roadmap.md) | Sprints, Git workflow, Definition of Done |
 | [adr/](docs/adr) | Architecture decision records |
 | [translations.md](docs/translations.md) | How to update the French and Arabic texts |
+| [research/hotel-ux-research.md](docs/research/hotel-ux-research.md) | How hotel software is designed; the research behind the Sprint 7 front-desk improvements |
+| [prototype/](prototype/README.md) | Checkpoint 2: the core rules as plain functions and collections, with the brief's scenarios |
+| [report/](report/) | Checkpoint documents: [CP1 – Analysis](report/cp1/CP1-Analysis.pdf), [CP2 – Procedural prototype](report/cp2/CP2-Procedural-Prototype.pdf) |
 
 ## Development notes
 

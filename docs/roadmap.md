@@ -179,7 +179,7 @@ exemptions; `phonenumbers` (Google's library) for phone numbers.
 includes updating its report section; leaving 40–50 pages for the last week
 would fail.
 
-### Sprint 7 – Front-desk UX (31 Oct – 20 Nov)
+### Sprint 7 – Front-desk UX (31 Oct – 20 Nov) ✅
 
 After the Web Development professor's review (31 Oct), a study of how hotel
 PMS products are designed and of front-desk/manager psychology
@@ -200,7 +200,8 @@ JavaScript, in three PRs. Milestone "Sprint 7" (#6), issues #97–#106.
 | 7.9 | Report presets | M3 a |
 | 7.10 | Night audit preview | M4 |
 
-Batch A = 7.1–7.4, batch B = 7.5–7.7, batch C = 7.8–7.10. Not now (with
+Batch A = 7.1–7.4 (PR #107), batch B = 7.5–7.7 (PR #108), batch C = 7.8–7.10
+(PR #113, replacing #109 which GitHub closed when its base branch was deleted). All merged. Not now (with
 reasons in the research): auto-refresh, keyboard shortcuts, group bookings.
 
 ## Cut order if late

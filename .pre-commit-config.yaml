@@ -13,6 +13,7 @@ repos:
       - id: check-toml
       - id: check-added-large-files
         args: [--maxkb=500]
+        exclude: ^report/cp\d/CP\d-[\w-]+\.pdf$  # the checkpoint documents, kept exactly as handed in
       - id: detect-private-key
 
   - repo: https://github.com/astral-sh/ruff-pre-commit

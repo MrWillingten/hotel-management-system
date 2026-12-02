@@ -166,15 +166,16 @@ SQLite), e2e (Flask client). Shared fixtures `hotel`, `signed_in` in
    functions + dict/list/tuple/set only, mirrors CP1 BRs/ERD/scenarios; `scenarios.py` +
    `tests/unit/test_prototype.py`. It was written after the app: say so honestly if asked.
    UX research (Web Dev professor's feedback) → `docs/research/hotel-ux-research.md`.
-   ✅ Sprint 7 "Front-desk UX" (milestone #6, issues #97–#106, roadmap table): batch A PR #107
-   (merged), B #108, C #109 (stacked: after merging #108, `git rebase --onto origin/main
-   <old 7b tip> feat/7c-manager`). Map: in-house/arrival cards `services/front_desk.py`
-   (`balances`, `ArrivalCard`), `macros/billing.balance_badge`, search `blueprints/search.py`,
-   `ReservationService.stay_prices`, `services/attention.py`, `NightAuditService.preview`,
-   report `presets()`. Then close milestone; further options (housekeeping board, forward
-   look, shift log) only if time allows.
-   **NEXT:** student tries the UI and checks the diagrams; then 6.7 report
-   (LaTeX/Overleaf in `report/`, PDFs exported from the draw.io files). Freeze 27 Dec.
+   ✅ Sprint 7 "Front-desk UX" done (2 Dec): PRs #107, #108, #113 (#109 auto-closed when its base
+   branch was deleted: stack PRs only on `main` next time, or retarget before deleting). Map:
+   in-house/arrival cards `services/front_desk.py` (`balances`, `ArrivalCard`),
+   `macros/billing.balance_badge`, search `blueprints/search.py`, `ReservationService.stay_prices`,
+   `services/attention.py`, `NightAuditService.preview`, report `presets()`.
+   ✅ Repo sync (2 Dec): CP1/CP2 PDFs tracked in `report/` (large-file hook exempts them), README
+   screenshots retaken with headless Firefox + Selenium on fresh demo data (manager enrolled in
+   2FA so no banner); merged leftover branches deleted. GitHub Actions was blocked in November
+   ("account locked due to a billing issue") — if CI stops, tell the student to check Billing.
+   **NEXT:** final report (10–15 pages, printed + PDF) and the demo on **14 Dec**; then v1.0.0.
    Running the app: `.venv/bin/python -m hotel run` (the student's `sh` kept
    /usr/bin/python after activation).
 5. 6.7 report: **English, LaTeX for Overleaf** in `report/`. The assistant
