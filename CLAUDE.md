@@ -26,9 +26,9 @@ one-line pointer here).
   CP1 analysis 19/10, CP2 procedural prototype 02/11, CP3 OOP 16/11, CP4 integration
   30/11, **final demo 14/12/2026**; deliverables include a **printed report of 10 to at most 15 pages + PDF** (professor, 19 Oct)
   (supersedes the 40–50 pages below). Map: `docs/checkpoints.md`.
-- Deadline ≈ end of Dec 2026 / early Jan 2027 (older plan; the guide's 14/12 demo wins). Code complete target
-  **20 Dec**; Sprint 6 = stretch, freeze (27 Dec), report (40–50 pages,
-  Times New Roman 12, 1.5 spacing), demo.
+- Calendar: **final demo 14/12/2026**; the report (10–15 pages, printed + PDF) is handed in
+  with it. Recommended (not yet agreed with the student): freeze features now; only fixes,
+  the report, demo preparation and v1.0.0 until the demo.
 
 ### Where the truth lives
 | Topic | File |
@@ -116,74 +116,47 @@ SQLite), e2e (Flask client). Shared fixtures `hotel`, `signed_in` in
   invoices `domain|services/invoices.py` (`issue_invoice` also used by cancel/no-show).
   Migrations 0007–0010. Web: blueprints `billing`, `extras`, `hotel_settings`, `invoices`.
 
-### Next: Sprint 6 – Stretch, freeze, delivery (starts now, freeze 27 Dec) → v1.0.0
-**Stories 6.1–6.9 are approved and written in full in `docs/roadmap.md`**
-(Sprint 6 table + decisions). Read it before starting. To do, in order:
-1. ✅ Milestone "Sprint 6" (#5) + issues #67–#75 (6.1 = #67 … 6.9 = #75).
-2. ✅ 6.1 TOTP (PR #76): `domain/totp.py`, `services/two_factor.py`, two-step
-   login in `services/auth.py` (`login` → challenge → `complete_login`), gate in
-   `web/security.py`, migration 0015, ADR 0006. Test helpers in conftest:
-   `enrol_two_factor`, `login_with_code` (advance the clock 30 s after enrolling).
-   Tests that jump > 7 days with a manager must enrol (grace gate).
-3. ✅ 6.2 Docker (PR #77): `Dockerfile`, `deploy/compose.yaml` + `Caddyfile`, public
-   `/health`, CI job "Docker image" (no Docker locally → CI is the test).
-   ✅ 6.3 JSON API (PR #78): `web/blueprints/api.py`, `@api_token_required` in
-   `web/security.py` (cookie refused, per-app `RateLimiter`), `services/api_tokens.py`,
-   Account → API tokens, `docs/api.md`, migration 0016.
-   ✅ 6.4 Windows exe (PR #80): `packaging/windows/` (launcher, spec, README),
-   `requirements-build.lock` (extra `build`), CI job "Windows executable" → artifact.
-   ✅ 6.5 room move (PR #81): `Reservation.move_room`, `ReservationService.move_room/move_candidates`,
-   `reservation_room.moved_out_on` (migration 0017): use `reservation.current_rooms`
-   for anything about *now* (occupancy, housekeeping, edits); `rooms` keeps history.
-   Dependabot ignores Python minor bumps of the image (tested versions only).
-4. ✅ 6.6 hardening docs (PR after #81): `docs/asvs.md` (ASVS 5.0 L1, from the
-   official CSV), `docs/test-evidence.md`, `docs/manual-checks.md` (Firefox/Edge
-   and real-Windows columns are the **student's**; issue #72 stays open until
-   then), `tests/unit/test_docs.py` checks cited tests exist. Cookies:
-   `web/context.cookie_name()` adds `__Host-` behind HTTPS.
-   ✅ Frontend polish 6.10–6.14 (student's requests, 11 Oct): 6.10 user guide
-   (`docs/user-guide.md`) + Help page (`web/help.py`); 6.11 scrollbar; 6.12 sign-in
-   (`partials/auth_hero.html`, Great Vibes, CSS/SVG animation, reduced motion);
-   6.13 invoice sheet (`.invoice-doc` redefines tokens locally = always light;
-   `@page` A4); 6.14 walk-through (`web/tour.py`, `blueprints/welcome.py`,
-   `domain|services/onboarding.py`, checklist ticks from `audit.actions_of`,
-   migration 0018). PRs #88 (6.10–6.12) and the 6.13–6.14 PR.
-   ✅ Corrections 6.15–6.17 (student, 18 Oct; roadmap "Corrections requested"):
-   6.15 guest checks (`domain/guests.py`: passport ICAO, `phonenumberslite`
-   E.164 + `phone` filter, e-mail parts, `COUNTRY_CODES`; `web/countries.py`
-   datalist names EN/FR/AR → ISO) PR #93; 6.16 tax `payers` + `home_country`
-   setting + `tax_exemption` (`taxes_for_stay` in `services/billing.applicable_taxes`)
-   and 6.17 delete-or-archive (`domain/removal.py`, `archived_at` on 5 tables,
-   `web/removal.confirm_removal`, macros `archive.html` imported *with context*)
-   PR #94. Migrations up to 0020.
-   ✅ UML diagrams (19 Oct, PR #95: squash-merge once CI is green): 5 draw.io files in
-   `docs/diagrams/` (student asked for files to upload; ERDPlus has no UML, draw.io chosen).
-   Graphviz versions replaced. Class content was read from code with `ast`, laid out by
-   Graphviz (splines=polyline → exact draw.io waypoints); use cases on a 2-column grid so
-   no line crosses an ellipse. Converter scripts were one-off (not in the repo).
-   ✅ CP1 PDF sent (19 Oct): `report/cp1/` (HTML + WeasyPrint via `build.sh "Ahmed Amine Zouaoui" <python>`;
-   cover has no repo link on purpose). ✅ CP2 (31 Oct, due 02/11, in person): `prototype/`
-   functions + dict/list/tuple/set only, mirrors CP1 BRs/ERD/scenarios; `scenarios.py` +
-   `tests/unit/test_prototype.py`. It was written after the app: say so honestly if asked.
-   UX research (Web Dev professor's feedback) → `docs/research/hotel-ux-research.md`.
-   ✅ Sprint 7 "Front-desk UX" done (2 Dec): PRs #107, #108, #113 (#109 auto-closed when its base
-   branch was deleted: stack PRs only on `main` next time, or retarget before deleting). Map:
-   in-house/arrival cards `services/front_desk.py` (`balances`, `ArrivalCard`),
-   `macros/billing.balance_badge`, search `blueprints/search.py`, `ReservationService.stay_prices`,
-   `services/attention.py`, `NightAuditService.preview`, report `presets()`.
-   ✅ Repo sync (2 Dec): CP1/CP2 PDFs tracked in `report/` (large-file hook exempts them), README
-   screenshots retaken with headless Firefox + Selenium on fresh demo data (manager enrolled in
-   2FA so no banner); merged leftover branches deleted. GitHub Actions was blocked in November
-   ("account locked due to a billing issue") — if CI stops, tell the student to check Billing.
-   **NEXT:** final report (10–15 pages, printed + PDF) and the demo on **14 Dec**; then v1.0.0.
-   Running the app: `.venv/bin/python -m hotel run` (the student's `sh` kept
-   /usr/bin/python after activation).
-5. 6.7 report: **English, LaTeX for Overleaf** in `report/`. The assistant
-   drafts all technical chapters; **the student writes the General
-   Introduction, personal retrospectives, lessons learned, difficulties and
-   the conclusion** — leave clearly marked placeholders for those, never
-   write them. Declare AI assistance.
-6. 6.8 demo script/screenshots/rehearsal checklist, 6.9 v1.0.0.
+### Done since v0.9.0 (details: roadmap Sprint 6/7, CHANGELOG [Unreleased]) – map to find things
+- **Sprint 6** (milestone #5): 6.1 TOTP `domain/totp.py`, `services/two_factor.py`, two-step login
+  in `services/auth.py`, gate in `web/security.py` (ADR 0006; conftest `enrol_two_factor`,
+  `login_with_code`: advance the clock 30 s after enrolling; tests jumping > 7 days with a manager
+  must enrol). 6.2 Docker `Dockerfile`, `deploy/` (no Docker locally: CI is the test). 6.3 JSON
+  API `blueprints/api.py`, `@api_token_required`, `docs/api.md`. 6.4 Windows exe `packaging/windows/`.
+  6.5 room move `Reservation.move_room` + `reservation_room.moved_out_on` (use `current_rooms` for
+  *now*). 6.6 `docs/asvs.md`, `test-evidence.md`, `manual-checks.md` (#72 open until the student
+  does the Firefox/Edge/real-Windows column). 6.10–6.14 user guide + Help (`web/help.py`),
+  scrollbar, sign-in signature (`partials/auth_hero.html`), A4 invoice (`.invoice-doc`), walk-
+  through (`web/tour.py`, `onboarding`). 6.15 guest checks (`domain/guests.py`, `phonenumberslite`,
+  `web/countries.py`), 6.16 tax payers + exemptions (`taxes_for_stay`), 6.17 delete-or-archive
+  (`domain/removal.py`, `archived_at`). Migrations up to 0020.
+- **UML**: `docs/diagrams/*.drawio` (2 use case, 3 class; editable at app.diagrams.net).
+- **Checkpoints**: CP1 and CP2 PDFs in `report/cp1|cp2/` (HTML + WeasyPrint, `build.sh
+  "Ahmed Amine Zouaoui" <python with weasyprint>`; covers without the repo link on purpose).
+  CP2 = `prototype/` (functions + dict/list/tuple/set only, mirrors CP1; written *after* the app:
+  say so honestly if asked). Map: `docs/checkpoints.md`.
+- **Sprint 7 "Front-desk UX"** (milestone #6 closed; from `docs/research/hotel-ux-research.md`,
+  after the Web Dev professor's review): in-house list + balances and arrival cards
+  (`services/front_desk.py`: `balances`, `ArrivalCard`), `macros/billing.balance_badge`, safer
+  buttons, dotted reserved cells + category filter, `ReservationService.stay_prices`, search box
+  `blueprints/search.py`, `services/attention.py` (Needs attention), report `presets()`,
+  `NightAuditService.preview`. Research "Should/Could" items are left unless time allows.
+- **Repo sync (2 Dec)**: everything merged, `main` the only branch, README screenshots retaken
+  (headless Firefox + Selenium on fresh demo data; script was one-off in the scratchpad), CP PDFs
+  tracked (large-file hook exempts `report/cpN/CPN-*.pdf`).
+- **Lessons**: GitHub closes a stacked PR when its base branch is deleted by a merge → stack only
+  on `main` or retarget first. `main` requires up-to-date branches (strict): rebase before merging.
+  GitHub Actions was blocked in November ("account locked due to a billing issue"): if CI stops,
+  the student must check GitHub → Billing. The preview server caches templates: restart it after
+  template changes. Running the app: `.venv/bin/python -m hotel run`.
+
+### Next (in order)
+1. **Report** (story 6.7, #73): **10–15 pages**, printed + PDF, English. Format not yet confirmed
+   with the student (LaTeX/Overleaf was planned; the CP documents used HTML + WeasyPrint) — ask.
+   The assistant drafts the technical parts; **the student writes the introduction, personal
+   retrospectives, lessons learned, difficulties and the conclusion** (placeholders, never write
+   them). Declare AI assistance. Reuse the UML PDFs (export from draw.io) and CP1/CP2 material.
+2. **Demo** (6.8, #74) on 14 Dec: script with timings, likely questions, rehearsal checklist.
+3. **v1.0.0** (6.9, #75): version bump, CHANGELOG, tag, release; close milestone #5.
 
 ### Known open issues / limitations (not bugs yet fixed)
 - French and Arabic texts reviewed once (AI) → a native-speaker read before the
