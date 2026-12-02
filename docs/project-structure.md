@@ -14,6 +14,7 @@ Project/
 │   ├── translations/     French and Arabic texts
 │   └── data/             data files shipped with the app
 ├── prototype/            CP2: the core rules as plain functions (no classes)
+├── report/               checkpoint documents (CP1, CP2) and their sources
 ├── tests/                unit, integration and end-to-end tests
 ├── docs/                 analysis, design, security, diagrams, guides
 ├── scripts/              developer tools (translations)
@@ -106,7 +107,8 @@ One class per area. Each method: checks the role, opens **one transaction**
 | `rooms.py` | Categories, rooms, maintenance, housekeeping, seasonal rates |
 | `guests.py` | Register, search (accent-insensitive), edit, flag, reveal document (audited), anonymise |
 | `reservations.py` | Availability, book, change, cancel, check in, no-show, move room |
-| `front_desk.py` | The dashboard: arrivals, departures, in-house, rooms to clean |
+| `front_desk.py` | The dashboard: arrivals (with room readiness, VIP, deposit), departures, in-house with balances, rooms to clean |
+| `attention.py` | The "Needs attention" panel: the day's exceptions, plus the manager's checks (night audit, backups, audit chain) |
 | `extras.py` | Catalogue of extra services and charges to stays |
 | `hotel_settings.py` | Settings and tax rules |
 | `billing.py` | Bill, discounts, payments, refunds, tax exemptions |
@@ -155,7 +157,8 @@ One class per area. Each method: checks the role, opens **one transaction**
 `dashboard`, `availability` (grid), `reservations`, `billing`, `invoices`,
 `guests`, `rooms`, `extras`, `hotel_settings`, `staff`, `reports`,
 `night_audit`, `audit`, `backups`, `preferences`, `help`, `welcome`
-(walk-through), `health` (`/health` for Docker), `api` (read-only JSON API).
+(walk-through), `search` (the top-bar search box), `health` (`/health` for Docker),
+`api` (read-only JSON API).
 
 **`web/templates/`** – HTML pages (Jinja2), one folder per blueprint:
 `base.html` and `layouts/app.html` (page frame, menu), `macros/` (reusable
@@ -182,11 +185,11 @@ with their OFL licences, served locally), `img/favicon.svg`.
 | Folder | What is tested | Examples |
 |---|---|---|
 | `conftest.py` | Shared fixtures: a fresh database, a fixed clock, a demo hotel, signed-in users | |
-| `unit/` | Domain only, very fast, no database | `test_money.py`, `test_period.py`, `test_billing.py`, `test_reservation_rules.py`, `test_totp.py` (RFC test vectors), `test_architecture.py` (layer rules) |
+| `unit/` | Domain only, very fast, no database | `test_money.py`, `test_period.py`, `test_billing.py`, `test_reservation_rules.py`, `test_totp.py` (RFC test vectors), `test_architecture.py` (layer rules), `test_prototype.py` (the CP2 scenarios) |
 | `integration/` | Services against a real SQLite file | `test_booking.py`, `test_change_and_cancel.py`, `test_check_out_and_invoices.py`, `test_removal.py`, `test_backups.py` |
 | `e2e/` | Whole HTTP requests through Flask | `test_auth_flow.py`, `test_route_policy.py` (every page declares who may use it), `test_booking_pages.py`, `test_translations.py` |
 
-About 720 tests, 90 % minimum coverage, run on Linux and Windows with
+About 750 tests, 90 % minimum coverage (97 % reached), run on Linux and Windows with
 Python 3.11 and 3.13 by CI.
 
 ## 4. `docs/` – documentation
@@ -220,7 +223,16 @@ Python 3.11 and 3.13 by CI.
 | `scenarios.py` | The brief's scenarios, each checked with `assert` |
 | `README.md` | How the data is kept and which function enforces each business rule |
 
-## 6. Tools and delivery
+## 6. `report/` – checkpoint documents
+
+| Path | Purpose |
+|---|---|
+| `cp1/CP1-Analysis.pdf` | Checkpoint 1 as handed in: requirements, business rules, ER diagram, task allocation |
+| `cp1/cp1.html`, `style.css`, `erd.dot`, `build.sh` | Its source: HTML and CSS printed to PDF with WeasyPrint; the ER diagram drawn by Graphviz |
+| `cp2/CP2-Procedural-Prototype.pdf` | Checkpoint 2: data structures, functions and business rules, a sample run, testing |
+| `cp2/cp2.html`, `style.css`, `build.sh` | Its source |
+
+## 7. Tools and delivery
 
 | Path | Purpose |
 |---|---|

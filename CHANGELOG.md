@@ -26,6 +26,9 @@ All notable changes are recorded here. The format follows
   to date).
 - Night audit: a preview of what closing the day will do, before the button.
 - CP2 procedural prototype (`prototype/`).
+- Checkpoint documents in `report/`: CP1 – Analysis and CP2 – Procedural
+  prototype (PDF and their sources).
+- README screenshots retaken from the current application.
 
 ### Changed
 - Check in / Check out buttons on the dashboard show the room number, and
@@ -34,6 +37,10 @@ All notable changes are recorded here. The format follows
   to an "Other actions" block at the bottom.
 - Reserved nights on the grid are dotted, so they differ from occupied
   nights without relying on colour (WCAG 1.4.1).
+
+### Security
+- Development and build dependencies updated for new advisories
+  (certifi, filelock, virtualenv, setuptools); the runtime lock was clean.
 
 ### Fixed
 - "Due from guests in the house" linked to "Unpaid after departure", a

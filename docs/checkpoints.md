@@ -5,11 +5,11 @@ each one is answered in the repository.
 
 | Checkpoint | Date | Expected | Status |
 |---|---|---|---|
-| CP1 – Analysis | 19/10/2026 | Requirements, business rules, ER diagram, task allocation | ✅ see below |
-| CP2 – Procedural prototype | 02/11/2026 | Working prototype with Python functions and collections | ✅ `prototype/` |
+| CP1 – Analysis | 19/10/2026 | Requirements, business rules, ER diagram, task allocation | ✅ [CP1-Analysis.pdf](../report/cp1/CP1-Analysis.pdf) |
+| CP2 – Procedural prototype | 02/11/2026 | Working prototype with Python functions and collections | ✅ `prototype/`, [CP2-Procedural-Prototype.pdf](../report/cp2/CP2-Procedural-Prototype.pdf) |
 | CP3 – OOP development | 16/11/2026 | Object-oriented design and implementation of core features | ✅ |
 | CP4 – Integration | 30/11/2026 | Integrated application, data persistence, testing | ✅ |
-| Final demonstration | 14/12/2026 | Present and demonstrate the completed application | Demo script in preparation |
+| Final demonstration | 14/12/2026 | Present and demonstrate the completed application | To prepare: demo script and rehearsals |
 
 Final deliverables: working Python OOP application ✅, source code in a Git
 repository ✅ ([GitHub](https://github.com/MrWillingten/hotel-management-system)),
@@ -86,5 +86,5 @@ See the class diagrams in [diagrams/](diagrams/README.md) and
 ## CP4 – Integration
 
 Web application + command line using the same services; SQLite persistence
-with migrations, transactions and backups; about 720 automated tests, 90 %
+with migrations, transactions and backups; about 750 automated tests, 97 %
 coverage, run by CI on Linux and Windows ([test-evidence.md](test-evidence.md)).
