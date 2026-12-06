@@ -58,7 +58,8 @@
     <p class="card__value">{{ day.guests_in_house }}</p>
     <p class="muted">{{ _("Reservations: %(count)s", count=day.in_house | length) }}</p>
   </a>
-  <article class="card card--interactive">
+  {#- Every card that reacts to the pointer leads somewhere (7.1): occupancy → the room grid. #}
+  <a class="card card--interactive card--link" href="{{ url_for('availability.index') }}">
     <div class="card__icon">{{ icon("bed") }}</div>
     <h3 class="card__title">{{ _("Occupancy tonight") }}</h3>
     <p class="card__value" dir="ltr">{{ "%.1f" | format(day.occupancy.basis_points / 100) }} %</p>
@@ -66,7 +67,7 @@
     {%- if day.under_maintenance %}
     <p class="muted">{{ _("Under maintenance: %(rooms)s", rooms=day.under_maintenance | map(attribute="number") | join(", ")) }}</p>
     {%- endif %}
-  </article>
+  </a>
   <a class="card card--interactive card--link" href="#in-house">
     <div class="card__icon">{{ icon("database") }}</div>
     <h3 class="card__title">{{ _("Due from guests in the house") }}</h3>

@@ -39,6 +39,8 @@ All notable changes are recorded here. The format follows
   nights without relying on colour (WCAG 1.4.1).
 
 ### Security
+- filelock 4.2.1 → 4.3.3 (development tools only, via virtualenv): 30 advisories
+  published on 6 Dec 2026, fixed in 4.3.0.
 - Development and build dependencies updated for new advisories
   (certifi, filelock, virtualenv, setuptools); the runtime lock was clean.
 

@@ -31,6 +31,14 @@ def test_in_house_list_and_the_cards_that_lead_to_it(client, services, hotel):
     assert f"Balance due: <bdi>360.000{NBSP}DT</bdi>" in in_house
 
 
+def test_every_dashboard_card_is_a_link(client, hotel):
+    # A card that reacts to the pointer must lead somewhere (7.1); occupancy → the room grid.
+    login(client)
+    page = client.get("/").get_data(as_text=True)
+    assert page.count('class="card card--interactive"') == 0
+    assert 'class="card card--interactive card--link" href="/availability/"' in page
+
+
 def test_departure_rows_show_the_balance_then_paid(client, services, hotel, clock):
     r = _in_house(services, hotel, stay(8, 9))
     clock.advance(timedelta(days=1))  # departure day
