@@ -71,14 +71,16 @@ py -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-**Then, on both systems** (the lock file pins every dependency by hash)
+**Then, on both systems** (the lock file pins every dependency by hash). Type
+`python -m pip`, not plain `pip`: the lock also pins pip itself, and on Windows the
+`pip` command cannot replace its own `pip.exe`, so it would stop before installing anything.
 
 ```bash
-pip install --require-hashes -r requirements-dev.lock
+python -m pip install --require-hashes -r requirements-dev.lock
 ```
 
 ```bash
-pip install --no-deps -e .
+python -m pip install --no-deps -e .
 ```
 
 ```bash
