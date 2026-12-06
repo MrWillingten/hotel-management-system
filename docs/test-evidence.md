@@ -6,7 +6,7 @@ run one with, for example,
 `python -m pytest "tests/integration/test_booking.py::test_capacity_rule"`.
 
 The whole suite runs on every push in GitHub Actions, on Ubuntu and
-Windows, with Python 3.11 and 3.13. The Docker image and the Windows
+Windows, with Python 3.11, 3.13 and 3.15. The Docker image and the Windows
 program are built and started by CI too. Coverage must stay ≥ 90 %
 (currently 98 %).
 
@@ -87,6 +87,6 @@ program are built and started by CI too. Coverage must stay ≥ 90 %
 | Audit log | `unit/test_audit_chain.py::test_recomputing_one_hash_is_not_enough_to_hide_an_edit`, `integration/test_audit_log.py::test_database_refuses_updates_and_deletes` |
 | Three languages, right-to-left | `e2e/test_translations.py::test_every_source_string_is_translated`, `e2e/test_preferences.py::test_arabic_switches_the_page_to_right_to_left`, `unit/test_charts.py::test_time_runs_right_to_left_in_rtl` |
 | Security headers | `e2e/test_route_policy.py::test_security_headers_on_every_page` |
-| Windows and Linux | CI matrix (Ubuntu and Windows × Python 3.11 and 3.13) |
+| Windows and Linux | CI matrix (Ubuntu and Windows × Python 3.11, 3.13 and 3.15) and a job that follows the README quick start on Windows |
 | Browsers, real Windows PC, accessibility | Manual: [manual-checks.md](manual-checks.md) |
 | Security standard | [asvs.md](asvs.md) (OWASP ASVS 5.0 Level 1) |

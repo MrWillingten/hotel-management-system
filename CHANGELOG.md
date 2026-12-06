@@ -45,6 +45,11 @@ All notable changes are recorded here. The format follows
   (certifi, filelock, virtualenv, setuptools); the runtime lock was clean.
 
 ### Fixed
+- Windows quick start: the README now says `python -m pip install …`. Plain `pip` stopped
+  before installing anything because the lock pins pip, which cannot replace its own
+  `pip.exe` on Windows (the app then failed with `No module named 'phonenumbers'`).
+- Python 3.15: PyYAML 6.0.4 (dev tools) has Windows wheels for 3.15; CI now also tests
+  Python 3.15 and follows the README quick start on Windows.
 - "Due from guests in the house" linked to "Unpaid after departure", a
   different list.
 

@@ -190,7 +190,7 @@ with their OFL licences, served locally), `img/favicon.svg`.
 | `e2e/` | Whole HTTP requests through Flask | `test_auth_flow.py`, `test_route_policy.py` (every page declares who may use it), `test_booking_pages.py`, `test_translations.py` |
 
 About 750 tests, 90 % minimum coverage (97 % reached), run on Linux and Windows with
-Python 3.11 and 3.13 by CI.
+Python 3.11, 3.13 and 3.15 by CI.
 
 ## 4. `docs/` – documentation
 
@@ -243,6 +243,6 @@ Python 3.11 and 3.13 by CI.
 | `packaging/windows/README.txt` | Instructions shipped with the `.exe` |
 | `deploy/compose.yaml` | Docker Compose: the app + Caddy |
 | `deploy/Caddyfile` | Caddy configuration: automatic HTTPS in front of the app |
-| `.github/workflows/ci.yml` | CI on every push: lint, security scan, tests (Ubuntu + Windows, Python 3.11 + 3.13), Docker image, Windows exe |
+| `.github/workflows/ci.yml` | CI on every push: lint, security scan, tests (Ubuntu + Windows, Python 3.11 + 3.13 + 3.15), README quick start on Windows, Docker image, Windows exe |
 | `.github/dependabot.yml` | Weekly dependency update proposals |
 | `.github/pull_request_template.md`, `ISSUE_TEMPLATE/user_story.md` | Templates for pull requests and user-story issues |

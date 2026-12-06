@@ -52,7 +52,7 @@ Money = integer millimes (`Money`), stays = half-open `StayPeriod`, time from
 an injected `Clock` (Africa/Tunis). `room_night` PK(room_id, night) makes
 double booking impossible in the DB (ADR 0004). Audit log is hash-chained.
 
-### Commands (venv: `.venv`, Python 3.14 locally; CI 3.11 + 3.13, Ubuntu + Windows)
+### Commands (venv: `.venv`, Python 3.14 locally; CI 3.11 + 3.13 + 3.15, Ubuntu + Windows)
 ```
 .venv/bin/python -m pytest -q --cov                 # 90 % floor
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
